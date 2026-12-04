@@ -1,0 +1,38 @@
+# ---------- Java / Spring Boot ----------
+target/
+build/
+.gradle/
+out/
+*.class
+*.log
+HELP.md
+
+# ---------- Node / Frontend ----------
+node_modules/
+dist/
+.npm/
+.vite/
+npm-debug.log*
+yarn-error.log*
+
+# ---------- IDEs ----------
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+.classpath
+.project
+.settings/
+
+# ---------- Betriebssystem ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Lokale Konfiguration und Geheimnisse ----------
+.env
+.env.*
+!.env.example
+*.local
+application-local.properties
+application-local.yml
