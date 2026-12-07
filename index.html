@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#21091c">
+    <title>Bettler – Hauptmenü</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23250a20' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ffbe34' d='M1 4h2v1h2v1h1V4h1V2h2v2h1v2h1V5h2V4h2v3h-1v3h-1v3H3v-3H2V7H1z'/%3E%3Cpath fill='%23ff6132' d='M7 7h2v3H7z'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/tisch.css">
+    <script src="js/menu.js" defer></script>
+    <script src="js/bettler.js" defer></script>
+    <script src="js/profil.js" defer></script>
+    <script src="js/spiel.js" defer></script>
+    <script src="js/shop.js" defer></script>
+  </head>
+  <body>
+    <!-- Ein gemeinsamer SVG-Rahmen für alle Menüpunkte und ein kleiner für die Symbole. -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <g id="panel" shape-rendering="crispEdges">
+          <path fill="var(--rim)" d="M7 0H127V1H130V3H132V5H134V25H132V27H130V29H127V30H7V29H4V27H2V25H0V5H2V3H4V1H7Z"/>
+          <path fill="var(--side)" d="M6 1H128V3H130V5H133V24H131V27H128V29H6V27H3V25H1V5H4V3H6Z"/>
+          <path fill="var(--high)" d="M6 1H128V3H130V5H132V6H129V5H127V3H7V5H5V6H3V24H1V5H4V3H6Z"/>
+          <path fill="var(--bottom)" d="M4 24H130V22H133V25H131V27H128V29H6V27H4Z"/>
+          <path fill="var(--inner)" d="M7 3H127V5H130V7H131V23H130V25H127V27H7V25H5V23H3V7H5V5H7Z"/>
+          <path fill="var(--low)" d="M8 4H126V6H129V23H126V25H8V23H5V7H8Z"/>
+          <path fill="var(--top)" d="M8 4H126V6H129V14H5V7H8Z"/>
+          <path fill="var(--light)" d="M8 4H126V5H8ZM6 6H8V7H6Z"/>
+          <path fill="var(--high)" opacity=".75" d="M1 6H2V23H1ZM8 28H126V29H8ZM132 6H133V23H132Z"/>
+        </g>
+        <g id="mini" shape-rendering="crispEdges">
+          <path fill="#321025" d="M2 0H20V1H21V2H22V18H21V19H20V20H2V19H1V18H0V2H1V1H2Z"/>
+          <path fill="#ffdf8f" d="M2 0H20V1H21V2H22V18H21V19H20V20H2V19H1V18H0V2H1V1H2ZM2 1V2H1V18H2V19H20V18H21V2H20V1Z" fill-rule="evenodd"/>
+        </g>
+      </defs>
+    </svg>
+
+    <main class="game" data-screen="menu" aria-label="Bettler">
+      <h1>Bettler</h1>
+
+      <!-- ============ Hauptmenü ============ -->
+      <div class="screen" id="menu">
+        <div class="room" role="img" aria-label="Fuchs, Waschbär und Eule spielen in einer gemütlichen Waldhütte Karten."></div>
+        <div class="window" aria-hidden="true"></div>
+        <div class="shade"></div>
+        <div class="glow"></div>
+        <div class="logo"><div class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+        <nav aria-label="Hauptmenü">
+          <button type="button" class="option selected" data-action="create">
+            <span class="sr">Tisch eröffnen</span>
+          </button>
+          <button type="button" class="option" data-action="join" tabindex="-1">
+            <span class="sr">Tisch beitreten</span>
+          </button>
+          <button type="button" class="option" data-action="shop" tabindex="-1">
+            <span class="sr">Skins &amp; Shop</span>
+          </button>
+          <button type="button" class="option" data-action="rules" tabindex="-1">
+            <span class="sr">Spielregeln</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- ============ Dialoge über dem Menü ============ -->
+      <section class="dialog" id="dlg-create" hidden aria-labelledby="dlg-create-title">
+        <div class="box">
+          <h2 id="dlg-create-title">Tisch eröffnen</h2>
+          <label class="field">
+            <span>Dein Name</span>
+            <input id="name-create" maxlength="12" autocomplete="nickname" spellcheck="false" placeholder="z. B. Alex">
+          </label>
+          <div class="seats-preview">
+            <button type="button" class="who me" id="who-me" title="Figur ändern"><img class="ava" alt=""><span id="who-me-name">Du</span><small>ändern</small></button>
+            <span class="who"><img class="ava" src="assets/figuren/fuchs-kopf.webp" alt="">Mia <small>Bot</small></span>
+            <span class="who"><img class="ava" src="assets/figuren/eule-kopf.webp" alt="">Ben <small>Bot</small></span>
+            <span class="who"><img class="ava" src="assets/figuren/waschbaer-kopf.webp" alt="">Leo <small>Bot</small></span>
+          </div>
+          <p class="hint">Freie Plätze werden mit Bots besetzt. Sobald der LAN-Server steht, können Mitspieler hier über „Tisch beitreten“ einsteigen.</p>
+          <div class="row">
+            <button type="button" class="pix-btn" data-close>Zurück</button>
+            <button type="button" class="pix-btn gold" id="start">Spiel starten</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="dialog" id="dlg-join" hidden aria-labelledby="dlg-join-title">
+        <div class="box">
+          <h2 id="dlg-join-title">Tisch beitreten</h2>
+          <label class="field">
+            <span>Dein Name</span>
+            <input id="name-join" maxlength="12" autocomplete="nickname" spellcheck="false" placeholder="z. B. Alex">
+          </label>
+          <label class="field">
+            <span>Adresse des Gastgebers</span>
+            <input id="host" spellcheck="false" placeholder="192.168.0.12:3000" inputmode="url">
+          </label>
+          <p class="hint" id="join-msg" aria-live="polite">Die IP-Adresse zeigt der Gastgeber beim Eröffnen des Tisches an.</p>
+          <div class="row">
+            <button type="button" class="pix-btn" data-close>Zurück</button>
+            <button type="button" class="pix-btn gold" id="connect">Verbinden</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="dialog wide" id="dlg-shop" hidden aria-labelledby="dlg-shop-title">
+        <div class="box">
+          <div class="shop-head">
+            <h2 id="dlg-shop-title">Skins &amp; Shop</h2>
+            <span class="coins big" aria-label="Deine Coins"><i class="coin"></i><b class="coin-zahl">0</b></span>
+          </div>
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab" role="tab" data-tab="figur" aria-selected="true">Figuren</button>
+            <button type="button" class="tab" role="tab" data-tab="karten" aria-selected="false">Karten</button>
+          </div>
+          <div class="shop-grid" id="shop-grid" role="tabpanel"></div>
+          <p class="hint" id="shop-msg" aria-live="polite">Coins verdienst du mit jeder gespielten Runde – als König gibt es am meisten.</p>
+          <div class="row">
+            <button type="button" class="pix-btn gold" data-close>Fertig</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="dialog wide" id="dlg-rules" hidden aria-labelledby="dlg-rules-title">
+        <div class="box">
+          <h2 id="dlg-rules-title">Spielregeln</h2>
+          <div class="rules" tabindex="0">
+            <h3>Ziel</h3>
+            <p>Werde als Erster alle Karten los. Wer zuerst fertig ist, wird <b>König</b>, wer übrig bleibt, ist der <b>Bettler</b>.</p>
+            <h3>Ablauf</h3>
+            <ul>
+              <li>Gespielt wird mit 52 Karten, jeder bekommt 13. Die Reihenfolge ist 2 &lt; 3 &lt; … &lt; 10 &lt; J &lt; Q &lt; K &lt; A. Die Farbe zählt nicht.</li>
+              <li>Wer einen Stich eröffnet, legt 1 bis 4 Karten mit gleichem Wert.</li>
+              <li>Die anderen legen reihum <b>gleich viele</b> Karten mit <b>höherem</b> Wert – oder passen.</li>
+              <li>Passen alle anderen, gewinnt der Spieler mit der höchsten Karte den Stich und eröffnet neu.</li>
+              <li>In der ersten Runde beginnt, wer die ♣2 hat.</li>
+            </ul>
+            <h3>Ränge &amp; Kartentausch</h3>
+            <ul>
+              <li>1. König · 2. Vize-König · 3. Vize-Bettler · 4. Bettler</li>
+              <li>Zu Beginn der nächsten Runde gibt der Bettler dem König seine <b>zwei besten</b> Karten und bekommt dessen zwei schlechtesten.</li>
+              <li>Vize-Bettler und Vize-König tauschen eine Karte. Der Bettler eröffnet die neue Runde.</li>
+            </ul>
+            <h3>Coins</h3>
+            <ul>
+              <li>Nach jeder Runde gibt es Coins: König 40 · Vize-König 25 · Vize-Bettler 15 · Bettler 10.</li>
+              <li>Unter „Skins &amp; Shop“ kaufst du damit neue Figuren und Kartendesigns.</li>
+            </ul>
+            <h3>Bedienung</h3>
+            <ul>
+              <li>Karten anklicken zum Auswählen, dann <b>Ausspielen</b>. Doppelklick legt sofort.</li>
+              <li>Tasten: <b>Leertaste</b> ausspielen, <b>P</b> passen, <b>Esc</b> Pause.</li>
+            </ul>
+          </div>
+          <div class="row">
+            <button type="button" class="pix-btn gold" data-close>Verstanden</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Spieltisch ============ -->
+      <section class="screen tisch" id="tisch" hidden aria-label="Spieltisch">
+        <div class="board">
+          <div class="lamp" aria-hidden="true"></div>
+          <div class="runde" id="runde">Runde 1</div>
+
+          <div class="seat" data-seat="1"><span class="bubble"></span><span class="tag"></span></div>
+          <div class="seat" data-seat="2"><span class="bubble"></span><span class="tag"></span></div>
+          <div class="seat" data-seat="3"><span class="bubble"></span><span class="tag"></span></div>
+
+          <div class="pile" id="pile" aria-live="polite"></div>
+          <div class="status" id="status"></div>
+        </div>
+
+        <div class="hand-area">
+          <div class="me-tag" id="me-tag"><img class="ava" alt=""><span class="txt"></span></div>
+          <div class="hand" id="hand" role="listbox" aria-multiselectable="true" aria-label="Deine Karten"></div>
+          <div class="actions">
+            <button type="button" class="pix-btn gold" id="play">Ausspielen</button>
+            <button type="button" class="pix-btn" id="pass">Passen</button>
+          </div>
+        </div>
+
+        <div class="toast" id="toast" aria-live="polite"></div>
+
+        <section class="dialog" id="dlg-pause" hidden aria-labelledby="dlg-pause-title">
+          <div class="box">
+            <h2 id="dlg-pause-title">Pause</h2>
+            <div class="column">
+              <button type="button" class="pix-btn gold" data-close>Weiterspielen</button>
+              <button type="button" class="pix-btn" id="restart">Neues Spiel</button>
+              <button type="button" class="pix-btn" id="to-menu">Zum Hauptmenü</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="dialog" id="dlg-ende" hidden aria-labelledby="dlg-ende-title">
+          <div class="box">
+            <h2 id="dlg-ende-title">Runde vorbei</h2>
+            <ol class="ranking" id="ranking"></ol>
+            <p class="reward" id="reward"></p>
+            <p class="hint">Nächste Runde: Bettler und König tauschen zwei Karten, die Vizes eine.</p>
+            <div class="row">
+              <button type="button" class="pix-btn" id="end-menu">Hauptmenü</button>
+              <button type="button" class="pix-btn gold" id="next">Nächste Runde</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <div class="corner">
+        <span class="coins" title="Deine Coins"><i class="coin"></i><b class="coin-zahl">0</b></span>
+        <button class="utility" id="gear" aria-label="Pause" title="Pause (Esc)" hidden>
+          <svg aria-hidden="true" viewBox="0 0 22 20" preserveAspectRatio="none" fill="currentColor">
+            <use href="#mini"/>
+            <path fill-rule="evenodd" d="M10 3h2v2h2V4h2v2h-1v2h2v2h-2v2h1v2h-2v-1h-2v2h-2v-2H8v1H6v-2h1v-2H5V8h2V6H6V4h2v1h2ZM10 8h2v1h1v2h-1v1h-2v-1H9V9h1Z"/>
+          </svg>
+        </button>
+        <button class="utility" id="full" aria-label="Vollbild" aria-pressed="false" title="Vollbild">
+          <svg aria-hidden="true" viewBox="0 0 22 20" preserveAspectRatio="none" fill="currentColor">
+            <use href="#mini"/>
+            <path class="expand" d="M5 4h5v2H7v3H5zM12 4h5v5h-2V6h-3zM5 11h2v3h3v2H5zM15 11h2v5h-5v-2h3z"/>
+            <path class="shrink" d="M8 4h2v5H5V7h3zM12 4h2v3h3v2h-5zM5 11h5v5H8v-3H5zM12 11h5v2h-3v3h-2z"/>
+          </svg>
+        </button>
+        <button class="utility" id="sound" aria-pressed="true" aria-label="Töne" title="Töne">
+          <svg aria-hidden="true" viewBox="0 0 22 20" preserveAspectRatio="none" fill="currentColor">
+            <use href="#mini"/>
+            <path d="M4 8H7V7H8V6H9V5H10V4H11V16H10V15H9V14H8V13H7V12H4Z"/>
+            <path class="wave" d="M13 7H14V8H15V12H14V13H13V12H14V8H13ZM15 5H16V6H17V8H18V12H17V14H16V15H15V14H16V12H17V8H16V6H15Z"/>
+            <path class="mute" d="M13 8L18 13M13 13L18 8" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+    </main>
+  </body>
+</html>
