@@ -1,0 +1,472 @@
+:root {
+  color-scheme: dark;
+  --art: url("../assets/images/waldclub.png");
+  --plum: #22091d;
+}
+
+/* Grundlayout für die komplette Spielfläche */
+* {
+  box-sizing: border-box;
+}
+
+html,body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: #130512;
+  overflow: hidden;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  font-family: monospace;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  isolation: isolate;
+}
+
+body:before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  z-index: -1;
+  background: var(--art) center/cover;
+  filter: blur(35px) brightness(.38);
+  transform: scale(1.06);
+}
+
+.game {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(100vw,194vh);
+  height: min(100vh,66vw);
+  width: min(100vw,194dvh);
+  height: min(100dvh,69vw);
+  container-type: size;
+  background: var(--plum);
+  box-shadow: 0 0 4rem #120311a3;
+}
+
+h1,.sr {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Waldclub, Lichtschein und Regen am Fenster */
+.room,.logo,.shade,.glow,.window,.sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.room {
+  background-image: var(--art);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Den gedruckten Menübereich überdecken, damit die neuen Buttons frei reagieren können. */
+.shade {
+  inset: 38.5% auto auto 0;
+  width: 38.3%;
+  height: 58%;
+  background: radial-gradient(ellipse at 46% 38%,#330e23 0%,#240a1e 58%,#22091d 90%);
+  mask-image: linear-gradient(to right,transparent 0%,#000 6%,#000 96%,transparent 100%),linear-gradient(transparent 0%,#000 7.2%,#000 98.5%,transparent 100%);
+  mask-composite: intersect;
+}
+
+.glow {
+  background: radial-gradient(ellipse 15% 19% at 70.7% 22%,#ffda6b55,transparent 98%);
+  mix-blend-mode: screen;
+  animation: light 5s ease-in-out alternate infinite;
+}
+
+@keyframes light {
+  0% {
+    opacity: .37;
+  }
+
+  60% {
+    opacity: .92;
+  }
+
+  75% {
+    opacity: .72;
+  }
+
+  100% {
+    opacity: .95;
+  }
+
+}
+
+.window {
+  inset: 12% 2% auto auto;
+  width: 15%;
+  height: 36%;
+  mask-image: linear-gradient(transparent,#000 12% 90%,transparent);
+  overflow: hidden;
+  clip-path: polygon(14% 10%,92% 0,100% 100%,8% 100%,0 72%,8% 42%);
+}
+
+.window i {
+  position: absolute;
+  background: #a1caff;
+  opacity: 0;
+  top: -16%;
+  width: .105cqw;
+  height: 7%;
+  animation: rain 2s linear infinite;
+}
+
+@keyframes rain {
+  0% {
+    opacity: 0;
+    transform: translate(0,0) rotate(21deg);
+  }
+
+  10% {
+    opacity: .42;
+  }
+
+  90% {
+    opacity: .27;
+  }
+
+  100% {
+    transform: translate(-4.4cqw,24cqw) rotate(21deg);
+    opacity: 0;
+  }
+
+}
+
+/* Glanzpunkte rund um Krone und Schriftzug */
+.logo {
+  width: 46.2%;
+  height: 41.5%;
+}
+
+.sparkles i {
+  position: absolute;
+  width: 1cqw;
+  height: 1cqw;
+  background: #fff9bf;
+  clip-path: polygon(40% 0,60% 0,60% 28%,72% 28%,72% 40%,100% 40%,100% 60%,72% 60%,72% 72%,60% 72%,60% 100%,40% 100%,40% 72%,28% 72%,28% 60%,0 60%,0 40%,28% 40%,28% 28%,40% 28%);
+  animation: glint 6.5s steps(5,end) infinite both;
+}
+
+.sparkles i:nth-child(1) {
+  left: 43.4%;
+  top: 15.4%;
+  animation-delay: -.3s;
+}
+
+.sparkles i:nth-child(2) {
+  left: 50.4%;
+  top: 33%;
+  animation-delay: -5.4s;
+}
+
+.sparkles i:nth-child(3) {
+  left: 88.8%;
+  top: 77%;
+  animation-delay: -3.2s;
+}
+
+.sparkles i:nth-child(4) {
+  left: 12%;
+  top: 48.8%;
+  animation-delay: -1.7s;
+}
+
+@keyframes glint {
+  0%,19%,100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  8% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+
+}
+
+/* Auswahl im Hauptmenü */
+nav {
+  position: absolute;
+  left: 5.6%;
+  width: 29.4%;
+  top: 43%;
+  height: 51%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+button {
+  appearance: none;
+  position: relative;
+  display: block;
+  outline: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  flex-shrink: 0;
+}
+
+.option {
+  width: 100%;
+  height: 22.3%;
+  color: #fff1cf;
+  transition: transform .14s cubic-bezier(.2,.75,.3,1),filter .18s;
+  filter: drop-shadow(0 .32cqw 0 #13061488);
+  isolation: isolate;
+}
+
+.frame,.words {
+  position: absolute;
+  pointer-events: none;
+  display: block;
+}
+
+.frame {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+
+.words {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  color: inherit;
+  filter: drop-shadow(.09cqw .16cqw 0 #0b2730);
+}
+
+/* Die SVG-Rahmen aus index.html erben diese Farbvariablen. */
+.face {
+  --rim: #14262c;
+  --high: #79c09e;
+  --side: #3e876e;
+  --bottom: #2f715f;
+  --inner: #193f3d;
+  --top: #245352;
+  --low: #163a3c;
+  --light: #377265;
+}
+
+.option.selected {
+  color: #340e1c;
+  transform: scale(1.025);
+  filter: drop-shadow(0 .33cqw 0 #641f21) drop-shadow(0 0 .83cqw #ff9b2270);
+}
+
+.option.selected .face {
+  --rim: #9a431a;
+  --high: #fff6c2;
+  --side: #ffda68;
+  --bottom: #ffb522;
+  --inner: #c16a1c;
+  --top: #ffcd49;
+  --low: #ffa621;
+  --light: #ffe774;
+}
+
+.option.selected .words {
+  filter: drop-shadow(0 .13cqw 0 #fff1a15c);
+}
+
+.option .suit {
+  opacity: 0;
+}
+
+.option.selected .suit {
+  opacity: 1;
+}
+
+.option:active,.option.pushed {
+  transform: translateY(.25cqw) scale(.985);
+  filter: brightness(1.14);
+}
+
+.option:focus-visible .suit {
+  animation: pulse .9s steps(2,end) infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    opacity: .6;
+  }
+
+}
+
+/* Vollbild und Menütöne */
+.corner {
+  position: absolute;
+  right: .82%;
+  top: 1.35%;
+  display: flex;
+  gap: .54cqw;
+  align-items: center;
+}
+
+.utility {
+  width: 5.45cqw;
+  height: 8.47cqh;
+  color: #ffe8a3;
+  filter: drop-shadow(0 .18cqw 0 #27071b);
+  transition: filter .15s,transform .15s;
+}
+
+.utility svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.utility:hover,.utility:focus-visible {
+  filter: drop-shadow(0 0 .55cqw #ffb640) brightness(1.24);
+  transform: translateY(-.1cqw);
+}
+
+.utility:active {
+  transform: translateY(.15cqw);
+}
+
+.utility .mute,.utility[aria-pressed="false"] .wave,.utility .shrink,.utility[aria-pressed="true"] .expand {
+  display: none;
+}
+
+.utility[aria-pressed="false"] .mute,.utility[aria-pressed="true"] .shrink {
+  display: initial;
+}
+
+[hidden] {
+  display: none!important;
+}
+
+/* Im Hochformat stehen Logo, Szene und Menü untereinander. */
+@media (max-aspect-ratio: 11/10) {
+  .game {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: 85dvh;
+    max-height: 222vw;
+    background: radial-gradient(ellipse at 50% 77%,#471329 0,#22091d 58%);
+    box-shadow: 0 0 4rem #130613;
+  }
+
+  .room {
+    inset: 19.5% 0 auto;
+    height: 48%;
+    background-size: 182% 100%;
+    background-position: 100% 65%;
+    mask-image: linear-gradient(transparent 10%,#000 21%,#000 78%,transparent 99%);
+  }
+
+  /* Den gedruckten Menübereich überdecken, damit die neuen Buttons frei reagieren können. */
+  .shade {
+    display: none;
+  }
+
+  /* Glanzpunkte rund um Krone und Schriftzug */
+  .logo {
+    width: min(87cqw,44cqh);
+    height: min(43.5cqw,22cqh);
+    left: 50%;
+    top: .8%;
+    transform: translateX(-50%);
+    background: var(--art) 0 0 / 216.45% auto no-repeat;
+    mask-image: linear-gradient(90deg,transparent,#000 5% 93%,transparent),linear-gradient(transparent,#000 10% 94%,transparent);
+    mask-composite: intersect;
+  }
+
+  .sparkles i {
+    width: 2.3cqw;
+    height: 2.3cqw;
+  }
+
+  /* Vollbild und Menütöne */
+  .corner {
+    inset: 1.2% 2.5% auto auto;
+    gap: 1.3cqw;
+  }
+
+  .utility {
+    width: 8.5cqw;
+    height: 7.5cqw;
+  }
+
+  /* Auswahl im Hauptmenü */
+  nav {
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(70cqw,40cqh);
+    height: min(72cqw,41cqh);
+    top: auto;
+    bottom: 5%;
+  }
+
+  .option.selected {
+    filter: drop-shadow(0 .48cqw 0 #641f21) drop-shadow(0 0 2.5cqw #ff9b2263);
+  }
+
+  .glow {
+    background: radial-gradient(ellipse 23% 13% at 53% 28%,#ffda6b44,transparent);
+  }
+
+  .window {
+    display: none;
+  }
+
+  .words {
+    filter: drop-shadow(.2cqw .32cqw 0 #0b2730);
+  }
+
+}
+
+@media(max-aspect-ratio:11/10) and (min-aspect-ratio: 13/20) {
+  .room {
+    height: 56%;
+    top: 15%;
+    background-size: 182% auto;
+    background-position: 100% 54%;
+  }
+
+  /* Glanzpunkte rund um Krone und Schriftzug */
+  .logo {
+    top: .4%;
+  }
+
+  /* Auswahl im Hauptmenü */
+  nav {
+    bottom: 3.3%;
+  }
+
+}
+
+/* Bewegung entsprechend der Systemeinstellung reduzieren. */
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation: none!important;
+    transition: none!important;
+  }
+
+  .sparkles {
+    display: none;
+  }
+
+}
