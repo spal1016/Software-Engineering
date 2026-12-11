@@ -1,0 +1,227 @@
+/* Neue Kartenskins, Avatar-Rahmen und das Glücksrad. Wird nach extras.css geladen. */
+
+/* ---------- Neue Kartenskins ---------- */
+[data-karten="ozean"] {
+  --k-bg: linear-gradient(#e3f6ff, #a9dcf2);
+  --k-rand: #0c3550;
+  --k-schatten: #7fbfdc;
+  --k-rot: #e0464f;
+  --k-schwarz: #0c3550;
+  --k-muster: repeating-radial-gradient(circle at 85% 115%, transparent 0 7%, #ffffff66 7% 9%);
+}
+
+[data-karten="retro"] {
+  --k-bg: #9bbc0f;
+  --k-rand: #0f380f;
+  --k-schatten: #7d9a0c;
+  --k-rot: #a8321f;
+  --k-schwarz: #0f380f;
+  --k-muster: repeating-linear-gradient(#0f380f14 0 .25cqmin, transparent .25cqmin .5cqmin);
+}
+
+[data-karten="lava"] {
+  --k-bg: linear-gradient(#3a1410, #1a0806);
+  --k-rand: #ff6132;
+  --k-schatten: #120402;
+  --k-rot: #ff7a3d;
+  --k-schwarz: #f2e6d0;
+  --k-muster: radial-gradient(ellipse at 50% 120%, #ff613288 0 30%, transparent 60%);
+}
+
+[data-karten="holo"] {
+  --k-bg: linear-gradient(135deg, #ffd6f5, #d6f0ff 35%, #e8ffd6 65%, #fff3c4);
+  --k-rand: #5b3a8a;
+  --k-schatten: #c8b6e8;
+  --k-rot: #e0266b;
+  --k-schwarz: #2c1c5a;
+  --k-muster: none;
+}
+
+/* Wandernder Glanz auf jeder Holo-Karte */
+[data-karten="holo"] .card:not(.joker)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 35%, #ffffffaa 46%, #ffb3f077 51%, #9bf3ff66 56%, transparent 64%);
+  background-size: 250% 100%;
+  animation: glanz 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ---------- Avatar-Rahmen ---------- */
+/* Die Werte hängen als Variablen am .game (gewählter Rahmen) oder an der Shop-Vorschau. */
+.me-tag .ava,
+.who.me .ava,
+.ranking li.me .ava,
+.rahmen-vorschau .ava {
+  box-shadow: var(--r-schatten, 0 0 0 .3cqmin #2a1a1c, 0 0 0 .6cqmin #c99a4a);
+  animation: var(--r-anim, none);
+}
+
+[data-rahmen="standard"] {
+  --r-schatten: 0 0 0 .3cqmin #2a1a1c, 0 0 0 .6cqmin #c99a4a;
+  --r-anim: none;
+}
+
+[data-rahmen="silber"] {
+  --r-schatten: 0 0 0 .3cqmin #2a1a1c, 0 0 0 .75cqmin #d9dde6, 0 0 1.4cqmin #ffffff88;
+  --r-anim: none;
+}
+
+[data-rahmen="eis"] {
+  --r-schatten: 0 0 0 .3cqmin #0b2a3a, 0 0 0 .8cqmin #8fe3ff, 0 0 2.2cqmin #4fc3f7;
+  --r-anim: none;
+}
+
+[data-rahmen="gold"] {
+  --r-schatten: 0 0 0 .3cqmin #6b3f0c, 0 0 0 .85cqmin #ffcd49, 0 0 2.2cqmin #ffb640;
+  --r-anim: none;
+}
+
+[data-rahmen="feuer"] {
+  --r-schatten: 0 0 0 .3cqmin #3a0d0d, 0 0 0 .8cqmin #ff6132, 0 0 2cqmin #ffb640;
+  --r-anim: rahmen-feuer .9s steps(3, end) infinite alternate;
+}
+
+[data-rahmen="regenbogen"] {
+  --r-schatten: 0 0 0 .3cqmin #2a1a1c, 0 0 0 .85cqmin #ff4f7a, 0 0 2cqmin #ff4f7a;
+  --r-anim: rahmen-bunt 2.4s linear infinite;
+}
+
+@keyframes rahmen-feuer {
+  from { box-shadow: 0 0 0 .3cqmin #3a0d0d, 0 0 0 .8cqmin #ff6132, 0 0 1.4cqmin #ffb640; }
+  to { box-shadow: 0 0 0 .3cqmin #3a0d0d, 0 0 0 .9cqmin #ffcd49, 0 0 3.2cqmin #ff6132; }
+}
+
+@keyframes rahmen-bunt {
+  0%, 100% { box-shadow: 0 0 0 .3cqmin #2a1a1c, 0 0 0 .85cqmin #ff4f7a, 0 0 2cqmin #ff4f7a; }
+  20% { box-shadow: 0 0 0 .3cqmin #2a1a1c, 0 0 0 .85cqmin #ffcd49, 0 0 2cqmin #ffcd49; }
+  40% { box-shadow: 0 0 0 .3cqmin #2a1a1c, 0 0 0 .85cqmin #4fe08a, 0 0 2cqmin #4fe08a; }
+  60% { box-shadow: 0 0 0 .3cqmin #2a1a1c, 0 0 0 .85cqmin #4fc3f7, 0 0 2cqmin #4fc3f7; }
+  80% { box-shadow: 0 0 0 .3cqmin #2a1a1c, 0 0 0 .85cqmin #c86bff, 0 0 2cqmin #c86bff; }
+}
+
+/* Vorschau im Shop */
+.shop-grid.rahmen {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.rahmen-vorschau {
+  display: grid;
+  place-items: center;
+  min-height: 17cqh;
+  padding: 1.6cqmin 0;
+}
+
+.rahmen-vorschau .ava {
+  width: 12cqmin;
+  height: 12cqmin;
+}
+
+.item.gesperrt .rahmen-vorschau img {
+  filter: brightness(.6) saturate(.7);
+}
+
+/* ---------- Glücksrad ---------- */
+.rad-buehne {
+  display: grid;
+  gap: 1.2cqmin;
+  justify-items: center;
+  padding: 1.4cqmin 1.8cqmin;
+  background: radial-gradient(circle at 50% 40%, #2c4a7a, #10162e 70%);
+  border: .6cqmin solid #c99a4a;
+  border-radius: 1cqmin;
+  box-shadow: inset 0 0 0 .4cqmin #1c2a4a, 0 0 3cqmin #4fc3f733;
+}
+
+.rad-buehne .slot-ctrl {
+  width: 100%;
+}
+
+.rad-kopf {
+  font: 700 4.2cqmin/1 var(--pixel);
+  letter-spacing: .08em;
+  color: #ffe774;
+  text-shadow: 0 .4cqmin 0 #1c2a4a, 0 0 2cqmin #4fc3f7;
+  animation: funkeln 2s steps(2, end) infinite;
+}
+
+.rad-box {
+  --d: 38cqmin;
+  position: relative;
+  width: var(--d);
+  height: var(--d);
+  margin-top: 1.6cqmin;
+}
+
+.rad {
+  --rf-null: #3a2a3a;
+  --rf-halb: #3e876e;
+  --rf-eins: #2f6fd1;
+  --rf-mehr: #9b3ccf;
+  --rf-doppel: #e07a14;
+  --rf-top: #ffcd49;
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: .8cqmin solid #ffdf8f;
+  box-shadow: 0 0 0 .5cqmin #2a1a1c, 0 1cqmin 0 .4cqmin #0008, inset 0 0 2cqmin #0009;
+  will-change: transform;
+}
+
+.rad-feld {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font: 700 2.5cqmin/1 var(--pixel);
+  color: #fff1cf;
+  text-shadow: 0 .3cqmin 0 #0009;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(var(--w)) translateY(calc(var(--d) * -.36));
+}
+
+.rad-feld.f-null {
+  color: #9c8a8e;
+}
+
+.rad-feld.f-top {
+  font-size: 3cqmin;
+  color: var(--ink);
+  text-shadow: 0 .2cqmin 0 #fff6;
+}
+
+.rad-mitte {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8cqmin;
+  height: 8cqmin;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font: 700 3.6cqmin/1 var(--pixel);
+  color: #7a2d16;
+  background: radial-gradient(#ffe774, #c16a1c);
+  border: .5cqmin solid #2a1a1c;
+}
+
+/* Pixel-Pfeil oben, zeigt auf das Gewinnfeld */
+.rad-zeiger {
+  position: absolute;
+  left: 50%;
+  top: -2.6cqmin;
+  width: 5cqmin;
+  height: 5.6cqmin;
+  translate: -50% 0;
+  background: linear-gradient(#ffe774, #ff6132);
+  clip-path: polygon(0 0, 100% 0, 100% 30%, 80% 30%, 80% 55%, 60% 55%, 60% 80%, 40% 80%, 40% 55%, 20% 55%, 20% 30%, 0 30%);
+}
+
+/* ---------- Hochformat ---------- */
+@media (max-aspect-ratio: 11/10) {
+  .shop-grid.rahmen { grid-template-columns: repeat(2, 1fr); }
+  .rad-box { --d: 62cqw; }
+  .rad-feld { font-size: 3.6cqw; }
+}

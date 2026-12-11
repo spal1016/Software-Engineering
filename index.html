@@ -6,13 +6,19 @@
     <meta name="theme-color" content="#21091c">
     <title>Bettler – Hauptmenü</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23250a20' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ffbe34' d='M1 4h2v1h2v1h1V4h1V2h2v2h1v2h1V5h2V4h2v3h-1v3h-1v3H3v-3H2V7H1z'/%3E%3Cpath fill='%23ff6132' d='M7 7h2v3H7z'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/tisch.css">
-    <script src="js/menu.js" defer></script>
-    <script src="js/bettler.js" defer></script>
-    <script src="js/profil.js" defer></script>
-    <script src="js/spiel.js" defer></script>
-    <script src="js/shop.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tisch.css">
+    <link rel="stylesheet" href="extras.css">
+    <link rel="stylesheet" href="skins-rad.css">
+    <link rel="stylesheet" href="roulette.css">
+    <script src="menu.js" defer></script>
+    <script src="bettler.js" defer></script>
+    <script src="profil.js" defer></script>
+    <script src="spiel.js" defer></script>
+    <script src="shop.js" defer></script>
+    <script src="erfolge.js" defer></script>
+    <script src="casino.js" defer></script>
+    <script src="roulette.js" defer></script>
   </head>
   <body>
     <!-- Ein gemeinsamer SVG-Rahmen für alle Menüpunkte und ein kleiner für die Symbole. -->
@@ -72,10 +78,16 @@
           </label>
           <div class="seats-preview">
             <button type="button" class="who me" id="who-me" title="Figur ändern"><img class="ava" alt=""><span id="who-me-name">Du</span><small>ändern</small></button>
-            <span class="who"><img class="ava" src="assets/figuren/fuchs-kopf.webp" alt="">Mia <small>Bot</small></span>
-            <span class="who"><img class="ava" src="assets/figuren/eule-kopf.webp" alt="">Ben <small>Bot</small></span>
-            <span class="who"><img class="ava" src="assets/figuren/waschbaer-kopf.webp" alt="">Leo <small>Bot</small></span>
+            <span class="who"><img class="ava" src="figuren/fuchs-kopf.webp" alt="">Mia <small>Bot</small></span>
+            <span class="who"><img class="ava" src="figuren/eule-kopf.webp" alt="">Ben <small>Bot</small></span>
+            <span class="who"><img class="ava" src="figuren/waschbaer-kopf.webp" alt="">Leo <small>Bot</small></span>
           </div>
+          <div class="modus-wahl" id="modus-wahl" role="radiogroup" aria-label="Spielmodus">
+            <span>Modus</span>
+            <button type="button" class="tab" role="radio" data-modus="normal" aria-checked="true">Normal</button>
+            <button type="button" class="tab" role="radio" data-modus="haus" aria-checked="false">Hausregeln</button>
+          </div>
+          <p class="hint" id="modus-info" aria-live="polite"></p>
           <p class="hint">Freie Plätze werden mit Bots besetzt. Sobald der LAN-Server steht, können Mitspieler hier über „Tisch beitreten“ einsteigen.</p>
           <div class="row">
             <button type="button" class="pix-btn" data-close>Zurück</button>
@@ -112,6 +124,7 @@
           <div class="tabs" role="tablist">
             <button type="button" class="tab" role="tab" data-tab="figur" aria-selected="true">Figuren</button>
             <button type="button" class="tab" role="tab" data-tab="karten" aria-selected="false">Karten</button>
+            <button type="button" class="tab" role="tab" data-tab="rahmen" aria-selected="false">Rahmen</button>
           </div>
           <div class="shop-grid" id="shop-grid" role="tabpanel"></div>
           <p class="hint" id="shop-msg" aria-live="polite">Coins verdienst du mit jeder gespielten Runde – als König gibt es am meisten.</p>
@@ -129,31 +142,212 @@
             <p>Werde als Erster alle Karten los. Wer zuerst fertig ist, wird <b>König</b>, wer übrig bleibt, ist der <b>Bettler</b>.</p>
             <h3>Ablauf</h3>
             <ul>
-              <li>Gespielt wird mit 52 Karten, jeder bekommt 13. Die Reihenfolge ist 2 &lt; 3 &lt; … &lt; 10 &lt; J &lt; Q &lt; K &lt; A. Die Farbe zählt nicht.</li>
+              <li>Gespielt wird mit 52 Karten und 4 Jokern, jeder bekommt 14. Die Reihenfolge ist 2 &lt; 3 &lt; … &lt; 10 &lt; J &lt; Q &lt; K &lt; A &lt; Joker. Die Farbe zählt nicht.</li>
               <li>Wer einen Stich eröffnet, legt 1 bis 4 Karten mit gleichem Wert.</li>
               <li>Die anderen legen reihum <b>gleich viele</b> Karten mit <b>höherem</b> Wert – oder passen.</li>
               <li>Passen alle anderen, gewinnt der Spieler mit der höchsten Karte den Stich und eröffnet neu.</li>
               <li>In der ersten Runde beginnt, wer die ♣2 hat.</li>
             </ul>
+            <h3>Joker</h3>
+            <ul>
+              <li>Ein Joker wird immer <b>allein</b> gelegt und schlägt alles – egal ob 1 Ass oder 4 Könige daliegen.</li>
+              <li>Mit dem Joker ist der Stich <b>sofort</b> vorbei, niemand muss mehr passen. Du eröffnest den nächsten Stich.</li>
+            </ul>
+            <h3>Duell</h3>
+            <ul>
+              <li>Jeder gewonnene Stich bringt dir einen ⚔-Chip. Für 2 Chips darfst du, wenn du dran bist, einen Mitspieler herausfordern (Taste <b>D</b>).</li>
+              <li>Beide würfeln, bei Gleichstand wird neu gewürfelt. Der Gewinner sucht sich beim Verlierer <b>eine Karte</b> aus – auch einen Joker – und gibt seine schlechteste dafür zurück.</li>
+              <li>Vorsicht: Verlierst du dein eigenes Duell, bedient sich der Gegner bei dir.</li>
+              <li>Höchstens 2 Duelle pro Runde und nie zweimal hintereinander gegen dieselbe Person.</li>
+            </ul>
+            <h3>Modus „Hausregeln“</h3>
+            <p>Beim Eröffnen des Tisches wählst du zwischen <b>Normal</b> und <b>Hausregeln</b>. Mit Hausregeln gilt alles oben und zusätzlich:</p>
+            <ul>
+              <li><b>Revolution:</b> Wer vier Gleiche legt, dreht die Rangfolge um – ab sofort schlägt <b>niedrig hoch</b>, die 2 ist die stärkste Karte und das Ass die schwächste. Weitere vier Gleiche drehen sie zurück. Der Joker bleibt immer die stärkste Karte, und jede neue Runde beginnt wieder normal.</li>
+              <li><b>8er setzt aus:</b> Wer eine oder mehrere 8en legt, lässt den nächsten Spieler aussetzen.</li>
+              <li><b>Gleiche Karte:</b> Du darfst auch <b>denselben Wert</b> legen, der im Stich liegt (z. B. eine 9 auf eine 9). Dann setzt der nächste Spieler aus.</li>
+              <li>Aussetzen zählt wie Passen. Kommen 8er und gleiche Karte zusammen (eine 8 auf eine 8), setzen sogar zwei Spieler aus.</li>
+            </ul>
             <h3>Ränge &amp; Kartentausch</h3>
             <ul>
               <li>1. König · 2. Vize-König · 3. Vize-Bettler · 4. Bettler</li>
-              <li>Zu Beginn der nächsten Runde gibt der Bettler dem König seine <b>zwei besten</b> Karten und bekommt dessen zwei schlechtesten.</li>
-              <li>Vize-Bettler und Vize-König tauschen eine Karte. Der Bettler eröffnet die neue Runde.</li>
+              <li>Zu Beginn der nächsten Runde gibt der Bettler dem König seine <b>zwei höchsten Karten</b> und bekommt dessen zwei schlechtesten. <b>Joker darf er behalten</b> – abgegeben werden die besten normalen Karten, meist Asse.</li>
+              <li>Vize-Bettler und Vize-König tauschen genauso eine Karte. Der Bettler eröffnet die neue Runde.</li>
+              <li>Einen Joker klauen geht nur im Duell.</li>
             </ul>
-            <h3>Coins</h3>
+            <h3>Coins &amp; Casino</h3>
             <ul>
               <li>Nach jeder Runde gibt es Coins: König 40 · Vize-König 25 · Vize-Bettler 15 · Bettler 10.</li>
-              <li>Unter „Skins &amp; Shop“ kaufst du damit neue Figuren und Kartendesigns.</li>
+              <li>Unter „Skins &amp; Shop“ kaufst du damit neue Figuren, Kartendesigns und Rahmen für deinen Avatar.</li>
+              <li>Über den 7-Knopf oben rechts geht es jederzeit ins Casino: Automat „Buch des Waldes“, Rubbellose, Glücksrad und Roulette. Nach jedem Gewinn am Automaten kannst du auf Rot oder Schwarz setzen und verdoppeln.</li>
+              <li>Roulette: Chips aufs Tableau legen (Rechtsklick nimmt sie wieder runter), dann drehen. Zahl zahlt 36×, Dutzend und Kolonne 3×, Rot/Schwarz und Co. 2×. Fällt die 0, gibt es auf die 2×-Felder die Hälfte zurück.</li>
+              <li>Hinter dem Pokal findest du deine Erfolge.</li>
             </ul>
             <h3>Bedienung</h3>
             <ul>
               <li>Karten anklicken zum Auswählen, dann <b>Ausspielen</b>. Doppelklick legt sofort.</li>
-              <li>Tasten: <b>Leertaste</b> ausspielen, <b>P</b> passen, <b>Esc</b> Pause.</li>
+              <li>Tasten: <b>Leertaste</b> ausspielen, <b>P</b> passen, <b>D</b> Duell, <b>Esc</b> Pause.</li>
             </ul>
           </div>
           <div class="row">
             <button type="button" class="pix-btn gold" data-close>Verstanden</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Casino ============ -->
+      <section class="dialog wide" id="dlg-casino" hidden aria-labelledby="dlg-casino-title">
+        <div class="box casino">
+          <div class="shop-head">
+            <h2 id="dlg-casino-title">Casino</h2>
+            <span class="coins big" aria-label="Deine Coins"><i class="coin"></i><b class="coin-zahl">0</b></span>
+          </div>
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab" role="tab" data-tab="slot" aria-selected="true">Automat</button>
+            <button type="button" class="tab" role="tab" data-tab="los" aria-selected="false">Rubbellose</button>
+            <button type="button" class="tab" role="tab" data-tab="rad" aria-selected="false">Glücksrad</button>
+            <button type="button" class="tab" role="tab" data-tab="roulette" aria-selected="false">Roulette</button>
+          </div>
+
+          <div id="casino-slot" role="tabpanel">
+            <div class="slot">
+              <div class="slot-kopf">✦ BUCH DES WALDES ✦</div>
+              <div class="walzen">
+                <div class="walze"><div class="streifen"></div></div>
+                <div class="walze"><div class="streifen"></div></div>
+                <div class="walze"><div class="streifen"></div></div>
+                <div class="walze"><div class="streifen"></div></div>
+                <div class="walze"><div class="streifen"></div></div>
+              </div>
+              <div class="slot-info" id="slot-info" aria-live="polite">Einsatz wählen und drehen! 5 Bücher = Jackpot.</div>
+              <div class="slot-ctrl">
+                <div class="einsatz" role="group" aria-label="Einsatz">
+                  <span>Einsatz</span>
+                  <button type="button" data-e="5" aria-pressed="false">5</button>
+                  <button type="button" data-e="10" aria-pressed="true">10</button>
+                  <button type="button" data-e="25" aria-pressed="false">25</button>
+                  <button type="button" data-e="50" aria-pressed="false">50</button>
+                </div>
+                <button type="button" class="pix-btn gold" id="spin">Drehen</button>
+              </div>
+              <div class="gamble" id="gamble" hidden>
+                <div class="gamble-karte zu" id="gamble-karte"></div>
+                <div class="gamble-text">
+                  <b><span id="gamble-wert">0</span> Coins → <span id="gamble-doppel">0</span>?</b>
+                  <small id="gamble-hinweis"></small>
+                  <div class="gamble-btns">
+                    <button type="button" class="pix-btn rot-btn" id="g-rot">Rot</button>
+                    <button type="button" class="pix-btn schwarz-btn" id="g-schwarz">Schwarz</button>
+                    <button type="button" class="pix-btn gold" id="g-nehmen">Einsammeln</button>
+                  </div>
+                </div>
+              </div>
+              <div class="berater" id="berater" hidden role="alertdialog" aria-labelledby="berater-titel">
+                <div class="berater-box">
+                  <b id="berater-titel">⚠ Dein Suchtberater meldet sich</b>
+                  <p id="berater-text"></p>
+                  <button type="button" class="pix-btn gold" id="berater-ok">Noch einmal</button>
+                </div>
+              </div>
+            </div>
+            <details class="paytable-box">
+              <summary>Gewinntabelle</summary>
+              <div id="paytable"></div>
+            </details>
+          </div>
+
+          <div id="casino-los" role="tabpanel" hidden>
+            <div class="los">
+              <div class="los-kopf">WALD-LOS · 3 gleiche gewinnen!</div>
+              <div class="los-feld">
+                <div class="los-grid" id="los-grid">
+                  <div class="los-zelle">?</div><div class="los-zelle">?</div><div class="los-zelle">?</div>
+                  <div class="los-zelle">?</div><div class="los-zelle">?</div><div class="los-zelle">?</div>
+                  <div class="los-zelle">?</div><div class="los-zelle">?</div><div class="los-zelle">?</div>
+                </div>
+                <canvas id="los-canvas" hidden></canvas>
+              </div>
+              <p class="hint" id="los-msg" aria-live="polite">Ein Los kostet 10 Coins. Hauptgewinn: 100 Coins.</p>
+              <div class="row">
+                <button type="button" class="pix-btn" id="los-auf">Alles aufdecken</button>
+                <button type="button" class="pix-btn gold" id="los-kaufen">Los kaufen (10)</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="casino-rad" role="tabpanel" hidden>
+            <div class="rad-buehne">
+              <div class="rad-kopf">✦ GLÜCKSRAD ✦</div>
+              <div class="rad-box">
+                <div class="rad" id="rad"></div>
+                <div class="rad-mitte" aria-hidden="true">★</div>
+                <div class="rad-zeiger" aria-hidden="true"></div>
+              </div>
+              <div class="slot-info" id="rad-info" aria-live="polite">Einsatz wählen und drehen! Bis zu 5× zurück.</div>
+              <div class="slot-ctrl">
+                <div class="einsatz" role="group" aria-label="Einsatz">
+                  <span>Einsatz</span>
+                  <button type="button" data-e="5" aria-pressed="false">5</button>
+                  <button type="button" data-e="10" aria-pressed="true">10</button>
+                  <button type="button" data-e="25" aria-pressed="false">25</button>
+                  <button type="button" data-e="50" aria-pressed="false">50</button>
+                </div>
+                <button type="button" class="pix-btn gold" id="rad-dreh">Drehen</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="casino-roulette" role="tabpanel" hidden>
+            <div class="rl-buehne">
+              <div class="rl-kopf">✦ WALD-ROULETTE ✦</div>
+              <div class="rl-oben">
+                <div class="rl-box">
+                  <div class="rl-kessel" id="rl-kessel"></div>
+                  <div class="rl-mitte" aria-hidden="true"></div>
+                  <div class="rl-bahn" id="rl-bahn" aria-hidden="true"><i class="rl-kugel"></i></div>
+                </div>
+                <div class="rl-rechts">
+                  <div class="rl-tableau" id="rl-tableau" aria-label="Tableau: Feld anklicken, um einen Chip zu setzen"></div>
+                  <div class="rl-verlauf" id="rl-verlauf" aria-label="Letzte Zahlen"></div>
+                  <p class="hint rl-hinweis">Klick setzt einen Chip, Rechtsklick nimmt den Stapel runter. Höchstens 500 Coins pro Drehung.</p>
+                </div>
+              </div>
+              <div class="slot-info" id="rl-info" aria-live="polite">Chips setzen und drehen! Eine Zahl zahlt 36×.</div>
+              <div class="slot-ctrl">
+                <div class="einsatz" role="group" aria-label="Chipwert">
+                  <span>Chip</span>
+                  <button type="button" data-e="5" aria-pressed="false">5</button>
+                  <button type="button" data-e="10" aria-pressed="true">10</button>
+                  <button type="button" data-e="25" aria-pressed="false">25</button>
+                  <button type="button" data-e="50" aria-pressed="false">50</button>
+                </div>
+                <span class="rl-summe">Gesetzt: <b id="rl-summe">0</b></span>
+                <div class="rl-knoepfe">
+                  <button type="button" class="pix-btn" id="rl-leeren">Zurücknehmen</button>
+                  <button type="button" class="pix-btn" id="rl-nochmal">Nochmal</button>
+                  <button type="button" class="pix-btn gold" id="rl-dreh">Drehen</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <button type="button" class="pix-btn" data-close>Verlassen</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Erfolge ============ -->
+      <section class="dialog wide" id="dlg-erfolge" hidden aria-labelledby="dlg-erfolge-title">
+        <div class="box">
+          <h2 id="dlg-erfolge-title">Erfolge</h2>
+          <div class="erfolge-kopf">
+            <span id="erfolge-zahl">0 / 0</span>
+            <div class="balken" id="erfolge-balken"><i></i></div>
+          </div>
+          <ul class="erfolge-liste" id="erfolge-liste"></ul>
+          <div class="row">
+            <button type="button" class="pix-btn gold" data-close>Schließen</button>
           </div>
         </div>
       </section>
@@ -163,6 +357,7 @@
         <div class="board">
           <div class="lamp" aria-hidden="true"></div>
           <div class="runde" id="runde">Runde 1</div>
+          <div class="regel-info" id="regel-info" hidden aria-live="polite"></div>
 
           <div class="seat" data-seat="1"><span class="bubble"></span><span class="tag"></span></div>
           <div class="seat" data-seat="2"><span class="bubble"></span><span class="tag"></span></div>
@@ -176,6 +371,7 @@
           <div class="me-tag" id="me-tag"><img class="ava" alt=""><span class="txt"></span></div>
           <div class="hand" id="hand" role="listbox" aria-multiselectable="true" aria-label="Deine Karten"></div>
           <div class="actions">
+            <button type="button" class="pix-btn duell-btn" id="duell">Duell</button>
             <button type="button" class="pix-btn gold" id="play">Ausspielen</button>
             <button type="button" class="pix-btn" id="pass">Passen</button>
           </div>
@@ -194,12 +390,21 @@
           </div>
         </section>
 
-        <section class="dialog" id="dlg-ende" hidden aria-labelledby="dlg-ende-title">
+        <section class="dialog" id="dlg-duell" hidden data-fest aria-labelledby="dlg-duell-title">
+          <div class="box">
+            <h2 id="dlg-duell-title">Duell!</h2>
+            <div id="duell-inhalt"></div>
+            <p class="hint" id="duell-msg" aria-live="polite"></p>
+            <div class="row" id="duell-row"></div>
+          </div>
+        </section>
+
+        <section class="dialog" id="dlg-ende" hidden data-fest aria-labelledby="dlg-ende-title">
           <div class="box">
             <h2 id="dlg-ende-title">Runde vorbei</h2>
             <ol class="ranking" id="ranking"></ol>
             <p class="reward" id="reward"></p>
-            <p class="hint">Nächste Runde: Bettler und König tauschen zwei Karten, die Vizes eine.</p>
+            <p class="hint">Nächste Runde: Bettler und König tauschen zwei Karten, die Vizes eine. Joker bleiben auf der Hand.</p>
             <div class="row">
               <button type="button" class="pix-btn" id="end-menu">Hauptmenü</button>
               <button type="button" class="pix-btn gold" id="next">Nächste Runde</button>
@@ -210,6 +415,18 @@
 
       <div class="corner">
         <span class="coins" title="Deine Coins"><i class="coin"></i><b class="coin-zahl">0</b></span>
+        <button class="utility" id="casino-btn" aria-label="Casino" title="Casino">
+          <svg aria-hidden="true" viewBox="0 0 22 20" preserveAspectRatio="none" fill="currentColor">
+            <use href="#mini"/>
+            <path d="M6 4h10v3h-1v2h-1v2h-1v2h-1v3H9v-3h1v-2h1V9h1V7H6Z" fill="#ff6132"/>
+          </svg>
+        </button>
+        <button class="utility" id="trophy" aria-label="Erfolge" title="Erfolge">
+          <svg aria-hidden="true" viewBox="0 0 22 20" preserveAspectRatio="none" fill="currentColor">
+            <use href="#mini"/>
+            <path d="M6 3h10v1h2v4h-1v1h-2v1h-1v1h-2v2h2v1h1v2H7v-2h1v-1h2v-2H8v-1H7V9H5V8H4V4h2ZM6 5H5v2h1ZM16 5v2h1V5Z" fill-rule="evenodd"/>
+          </svg>
+        </button>
         <button class="utility" id="gear" aria-label="Pause" title="Pause (Esc)" hidden>
           <svg aria-hidden="true" viewBox="0 0 22 20" preserveAspectRatio="none" fill="currentColor">
             <use href="#mini"/>

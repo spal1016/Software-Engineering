@@ -1,0 +1,870 @@
+/* Joker, Duell, Erfolge und Casino. Ergänzt style.css und tisch.css. */
+
+/* ---------- Aktionen am Tisch: drei Knöpfe ---------- */
+.actions .pix-btn.duell-btn {
+  height: 7.4cqh;
+  font-size: 3.3cqh;
+}
+
+.duell-btn .face {
+  --rim: #3a0d0d;
+  --high: #ff9d8a;
+  --side: #c8402d;
+  --bottom: #9c2a1f;
+  --inner: #5c140f;
+  --top: #b8352a;
+  --low: #8f2219;
+  --light: #e3624c;
+}
+
+@media (max-aspect-ratio: 11/10) {
+  .actions .pix-btn.duell-btn {
+    grid-column: span 2;
+    height: 10cqw;
+    font-size: 4.4cqw;
+  }
+  .actions {
+    bottom: 2%;
+    gap: 2.6cqw 4cqw;
+  }
+}
+
+/* ---------- Joker-Karte ---------- */
+.card.joker {
+  color: #ffe774;
+  background:
+    radial-gradient(circle at 20% 80%, #ffffff30 0 2%, transparent 3%),
+    radial-gradient(circle at 75% 25%, #ffffff40 0 1.5%, transparent 2.5%),
+    radial-gradient(circle at 60% 85%, #ffffff30 0 1%, transparent 2%),
+    linear-gradient(160deg, #3b1366, #1a0838 60%, #0d0420);
+  box-shadow:
+    inset 0 0 0 calc(var(--ch) * .028) #ffcd49,
+    inset 0 0 0 calc(var(--ch) * .05) #5a1f7a,
+    inset 0 calc(var(--ch) * -.06) 0 #0a0318,
+    0 calc(var(--ch) * .035) 0 #00000070,
+    0 0 calc(var(--ch) * .12) #b06bff88;
+  overflow: hidden;
+}
+
+.card.joker .rank {
+  color: #ffe774;
+  text-shadow: 0 0 calc(var(--ch) * .05) #ffcd49;
+  animation: funkeln 1.6s steps(4, end) infinite;
+}
+
+.card.joker .kappe {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 34%;
+  width: 76%;
+  animation: regenbogen 3s linear infinite;
+  filter: drop-shadow(0 calc(var(--ch) * .015) 0 #000a);
+}
+
+.kappe .j1 { fill: #c86bff; }
+.kappe .j2 { fill: #4fe08a; }
+.kappe .j3 { fill: #ffcd49; }
+
+.card.joker .jk-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9%;
+  text-align: center;
+  font: 700 calc(var(--ch) * .12) / 1 var(--pixel);
+  letter-spacing: .06em;
+  color: #fff1cf;
+  text-shadow: 0 calc(var(--ch) * .012) 0 #6b1fa0, 0 0 calc(var(--ch) * .05) #ff6bd6;
+}
+
+/* Holo-Glanz, der über die Karte wandert */
+.card.joker .glanz {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, #ffffff55 45%, #ff9bf555 50%, #9bf3ff44 55%, transparent 65%);
+  background-size: 250% 100%;
+  animation: glanz 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes glanz {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+@keyframes regenbogen {
+  to { filter: hue-rotate(360deg) drop-shadow(0 calc(var(--ch) * .015) 0 #000a); }
+}
+
+@keyframes funkeln {
+  50% { opacity: .55; }
+}
+
+.hand .card.joker.sel {
+  box-shadow:
+    inset 0 0 0 calc(var(--ch) * .045) #ffc21e,
+    inset 0 0 0 calc(var(--ch) * .065) #9a431a,
+    0 0 calc(var(--ch) * .25) #d38bff,
+    0 calc(var(--ch) * .035) 0 #00000070;
+}
+
+/* Ein Joker auf dem Stapel landet mit Wumms. */
+.pile .card.joker {
+  z-index: 3;
+  animation: joker-knall .55s cubic-bezier(.2, .9, .3, 1.4) both !important;
+}
+
+@keyframes joker-knall {
+  0% { opacity: 0; transform: translate(var(--fx, 0), var(--fy, 0)) scale(.5) rotate(-30deg); }
+  60% { opacity: 1; transform: scale(1.35) rotate(8deg); }
+  100% { transform: scale(1.12) rotate(0); }
+}
+
+.tisch.joker-blitz::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 57%, #ffe77488, #c86bff44 30%, transparent 60%);
+  animation: blitz .8s ease-out forwards;
+}
+
+@keyframes blitz {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.jk-toast {
+  font-size: 1.5em;
+  color: #ffe774;
+  text-shadow: 0 0 1cqmin #c86bff;
+  animation: funkeln .4s steps(2, end) 4;
+}
+
+/* ---------- Duell ---------- */
+.duell-ziele {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6cqmin;
+}
+
+.duell-ziel {
+  display: grid;
+  justify-items: center;
+  gap: .8cqmin;
+  padding: 1.6cqmin 1cqmin;
+  font: 700 3cqmin/1.1 var(--pixel);
+  color: var(--cream);
+  background: #1a0616;
+  border: .4cqmin solid #8f2219;
+  border-radius: .6cqmin;
+  transition: transform .12s, border-color .12s;
+}
+
+.duell-ziel .ava {
+  width: 9cqmin;
+  height: 9cqmin;
+}
+
+.duell-ziel small {
+  font-size: 2cqmin;
+  font-weight: 400;
+  color: #cdb497;
+  text-align: center;
+}
+
+.duell-ziel:hover:not(:disabled), .duell-ziel:focus-visible {
+  transform: translateY(-.4cqmin);
+  border-color: var(--gold);
+  box-shadow: 0 0 1.6cqmin #ff613288;
+}
+
+.duell-ziel:disabled {
+  cursor: default;
+  opacity: .45;
+}
+
+.duell-arena {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4cqmin;
+}
+
+.duell-seite {
+  display: grid;
+  justify-items: center;
+  gap: 1.2cqmin;
+  font: 700 3.2cqmin/1 var(--pixel);
+  transition: opacity .3s, transform .3s, filter .3s;
+}
+
+.duell-seite .ava {
+  width: 11cqmin;
+  height: 11cqmin;
+}
+
+.duell-seite.sieger {
+  transform: scale(1.1);
+  color: var(--gold);
+}
+
+.duell-seite.sieger .ava {
+  box-shadow: 0 0 0 .3cqmin #2a1a1c, 0 0 0 .7cqmin var(--gold), 0 0 3cqmin #ffcd49;
+}
+
+.duell-seite.verlierer {
+  opacity: .55;
+  filter: grayscale(.7);
+}
+
+.duell-vs {
+  font: 700 6cqmin/1 var(--pixel);
+  color: #ff6132;
+  text-shadow: 0 .5cqmin 0 #4a1408;
+}
+
+/* Würfel mit 3×3 Augenraster */
+.wuerfel {
+  width: 12cqmin;
+  height: 12cqmin;
+  padding: 1.4cqmin;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  place-items: center;
+  background: linear-gradient(145deg, #fffaf0, #e9dcc0);
+  border: .5cqmin solid #2a1a1c;
+  border-radius: 1.6cqmin;
+  box-shadow: inset 0 -.8cqmin 0 #c9b48a, 0 .6cqmin 0 #0008;
+}
+
+.wuerfel i {
+  width: 2.2cqmin;
+  height: 2.2cqmin;
+  background: #2a1a1c;
+  opacity: 0;
+}
+
+.wuerfel[data-w="1"] i:nth-child(5),
+.wuerfel[data-w="2"] i:is(:nth-child(1), :nth-child(9)),
+.wuerfel[data-w="3"] i:is(:nth-child(1), :nth-child(5), :nth-child(9)),
+.wuerfel[data-w="4"] i:is(:nth-child(1), :nth-child(3), :nth-child(7), :nth-child(9)),
+.wuerfel[data-w="5"] i:is(:nth-child(1), :nth-child(3), :nth-child(5), :nth-child(7), :nth-child(9)),
+.wuerfel[data-w="6"] i:is(:nth-child(1), :nth-child(3), :nth-child(4), :nth-child(6), :nth-child(7), :nth-child(9)) {
+  opacity: 1;
+}
+
+.wuerfel[data-w="1"] i:nth-child(5) {
+  background: #d4202c;
+}
+
+.wuerfel.rollt {
+  animation: rollen .17s linear infinite;
+}
+
+@keyframes rollen {
+  25% { transform: rotate(12deg) translateY(-1cqmin); }
+  75% { transform: rotate(-12deg) translateY(.5cqmin); }
+}
+
+.duell-wahl {
+  --ch: 13cqmin;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1cqmin;
+  max-height: 46cqh;
+  overflow: auto;
+  padding: 1.4cqmin .6cqmin .6cqmin;
+}
+
+.duell-wahl .card {
+  cursor: pointer;
+}
+
+.duell-wahl .card:hover, .duell-wahl .card:focus-visible {
+  transform: translateY(-8%);
+  box-shadow:
+    inset 0 0 0 calc(var(--ch) * .045) #ffc21e,
+    0 0 calc(var(--ch) * .14) #ffb640aa;
+}
+
+.duell-tausch {
+  --ch: 18cqmin;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3cqmin;
+  font: 700 6cqmin/1 var(--pixel);
+  color: var(--gold);
+}
+
+/* ---------- Erfolge ---------- */
+.erfolg-pop {
+  position: absolute;
+  right: 1.5%;
+  bottom: 2%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 1.6cqmin;
+  width: min(44cqw, 80cqmin);
+  padding: 1.4cqmin 2cqmin 1.4cqmin 1.4cqmin;
+  font-family: var(--pixel);
+  color: #dfe3ea;
+  background: linear-gradient(180deg, #2a3445, #171d27);
+  border: .3cqmin solid #4b5b73;
+  border-radius: .6cqmin;
+  box-shadow: 0 1cqmin 3cqmin #000a;
+  transform: translateY(150%);
+  opacity: 0;
+  transition: transform .4s cubic-bezier(.2, .9, .3, 1.15), opacity .3s;
+  pointer-events: none;
+}
+
+.erfolg-pop.show {
+  transform: none;
+  opacity: 1;
+}
+
+.erfolg-pop .ic, .erfolge-liste .ic {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 9cqmin;
+  height: 9cqmin;
+  font-size: 5.4cqmin;
+  background: linear-gradient(145deg, #3d4a60, #222a37);
+  border: .3cqmin solid #6c7f9c;
+  border-radius: .4cqmin;
+}
+
+.erfolg-pop .txt {
+  display: grid;
+  gap: .4cqmin;
+}
+
+.erfolg-pop small {
+  font-size: 2cqmin;
+  color: #8fb8ff;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.erfolg-pop b {
+  font-size: 2.9cqmin;
+  color: #fff;
+}
+
+.erfolg-pop .beschr {
+  font-size: 2.1cqmin;
+  color: #aab4c4;
+}
+
+.erfolge-kopf {
+  display: flex;
+  align-items: center;
+  gap: 2cqmin;
+  font: 700 3cqmin/1 var(--pixel);
+  color: var(--gold);
+}
+
+.balken {
+  flex: 1;
+  height: 2cqmin;
+  background: #1a0616;
+  border: .3cqmin solid #5b2a3f;
+}
+
+.balken i {
+  display: block;
+  height: 100%;
+  width: var(--p, 0%);
+  background: linear-gradient(90deg, #3e876e, #79c09e);
+  transition: width .4s;
+}
+
+.erfolge-liste {
+  margin: 0;
+  padding: 0 1cqmin 0 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2cqmin;
+  max-height: 58cqh;
+  overflow: auto;
+  scrollbar-color: #ffcd49 #1a0616;
+}
+
+.erfolge-liste li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.4cqmin;
+  padding: 1cqmin;
+  background: #1a0616;
+  border: .3cqmin solid #5b2a3f;
+  border-radius: .5cqmin;
+}
+
+.erfolge-liste li.frei {
+  border-color: #3e876e;
+  background: linear-gradient(90deg, #1c3f3c, #1a0616);
+}
+
+.erfolge-liste li.zu .ic {
+  filter: grayscale(1) brightness(.5);
+}
+
+.erfolge-liste .ic {
+  width: 7.5cqmin;
+  height: 7.5cqmin;
+  font-size: 4.4cqmin;
+}
+
+.erfolge-liste .txt {
+  display: grid;
+  gap: .4cqmin;
+  min-width: 0;
+}
+
+.erfolge-liste b {
+  font-size: 2.5cqmin;
+  color: var(--cream);
+}
+
+.erfolge-liste li.zu b {
+  color: #9c8a8e;
+}
+
+.erfolge-liste .txt span {
+  font-size: 2cqmin;
+  line-height: 1.25;
+  color: #bfa98a;
+}
+
+.erfolge-liste small {
+  position: absolute;
+  right: 1cqmin;
+  bottom: .6cqmin;
+  font-size: 1.7cqmin;
+  color: #79c09e;
+}
+
+/* ---------- Casino ---------- */
+.dialog .box.casino {
+  gap: 1.2cqmin;
+  padding-top: 2.4cqmin;
+  padding-bottom: 2.4cqmin;
+  overflow: auto;
+  scrollbar-color: #ffcd49 #1a0616;
+}
+
+.casino h2 {
+  font-size: 4.4cqmin;
+}
+
+.slot {
+  position: relative;
+  display: grid;
+  gap: 1cqmin;
+  padding: 1.4cqmin 1.8cqmin;
+  background: linear-gradient(#5a1a12, #2c0907);
+  border: .6cqmin solid #c99a4a;
+  border-radius: 1cqmin;
+  box-shadow: inset 0 0 0 .4cqmin #7a2d16, 0 0 3cqmin #ff9b2233;
+}
+
+.slot-kopf {
+  text-align: center;
+  font: 700 4.2cqmin/1 var(--pixel);
+  letter-spacing: .08em;
+  color: #ffe774;
+  text-shadow: 0 .4cqmin 0 #7a2d16, 0 0 2cqmin #ff9b22;
+  animation: funkeln 2s steps(2, end) infinite;
+}
+
+.walzen {
+  --z: 8.2cqmin;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: .8cqmin;
+  padding: 1cqmin;
+  background: #120306;
+  border-radius: .6cqmin;
+  box-shadow: inset 0 1cqmin 2cqmin #000;
+}
+
+.walze {
+  height: calc(var(--z) * 3);
+  overflow: hidden;
+  background: linear-gradient(#e7d9b8, #fff8e6 30% 70%, #e7d9b8);
+  border-radius: .4cqmin;
+  box-shadow: inset 0 1.4cqmin 1.4cqmin -1cqmin #0008, inset 0 -1.4cqmin 1.4cqmin -1cqmin #0008;
+}
+
+.streifen {
+  will-change: transform;
+}
+
+.sym {
+  height: var(--z);
+  display: grid;
+  place-items: center;
+  font: 700 calc(var(--z) * .55) / 1 var(--pixel);
+  transition: background .2s;
+}
+
+.sym svg {
+  width: 72%;
+  height: 72%;
+  filter: drop-shadow(0 .3cqmin 0 #0005);
+}
+
+.sym b {
+  text-shadow: 0 .35cqmin 0 #0004;
+}
+
+.s-zehn b { color: #2f6fd1; }
+.s-bube b { color: #2b9a4c; }
+.s-dame b { color: #9b3ccf; }
+.s-koenig b { color: #e07a14; }
+.s-ass b { color: #d4202c; }
+.s-diamant .c1 { fill: #29b6f6; }
+.s-diamant .c2 { fill: #e1f5fe; }
+.s-sieben .c1 { fill: #e3202c; }
+.s-buch .c1 { fill: #7a3a14; }
+.s-buch .c2 { fill: #ffcd49; }
+.s-buch .c3 { fill: #f6ecd2; }
+
+.sym.win {
+  background: radial-gradient(circle, #ffe77499, #ffcd4922 70%);
+  animation: gewinn .45s steps(2, end) 6;
+}
+
+@keyframes gewinn {
+  50% { background: radial-gradient(circle, #fff, #ffcd4966 70%); }
+}
+
+.slot.jackpot {
+  animation: jackpot .2s steps(2, end) 20;
+}
+
+@keyframes jackpot {
+  50% { box-shadow: inset 0 0 0 .4cqmin #7a2d16, 0 0 6cqmin #ffe774, 0 0 12cqmin #ff6132; filter: brightness(1.3); }
+}
+
+.slot-info {
+  min-height: 5.6cqmin;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font: 700 2.8cqmin/1.25 var(--pixel);
+  color: var(--cream);
+}
+
+.slot-info small {
+  font-size: 2cqmin;
+  font-weight: 400;
+  color: #e8d2ad;
+}
+
+.slot-info.gewinn b {
+  font-size: 3.6cqmin;
+  color: #ffe774;
+  text-shadow: 0 0 1.6cqmin #ff9b22;
+}
+
+.slot-info.warn {
+  color: #ffb27a;
+}
+
+.slot-ctrl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2cqmin;
+}
+
+.einsatz {
+  display: flex;
+  align-items: center;
+  gap: .8cqmin;
+  font: 700 2.4cqmin/1 var(--pixel);
+  color: #e8d2ad;
+}
+
+.einsatz button {
+  min-width: 6.4cqmin;
+  padding: 1cqmin 1.2cqmin;
+  font: 700 2.6cqmin/1 var(--pixel);
+  color: #cfe9da;
+  background: #1c3f3c;
+  border: .35cqmin solid #3e876e;
+  border-radius: .5cqmin;
+}
+
+.einsatz button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--gold);
+  border-color: #9a431a;
+}
+
+.slot-ctrl .pix-btn {
+  min-width: 22cqmin;
+}
+
+/* Rot oder Schwarz */
+.gamble {
+  display: flex;
+  align-items: center;
+  gap: 2.4cqmin;
+  padding: 1cqmin 2cqmin;
+  background: #1a0616;
+  border: .4cqmin dashed #ffcd49;
+  border-radius: .6cqmin;
+}
+
+.gamble-karte {
+  --ch: 11cqmin;
+  width: calc(var(--ch) * 83 / 108);
+  height: var(--ch);
+  flex-shrink: 0;
+  perspective: 40cqmin;
+}
+
+.gamble-karte.zu, .gamble-karte.dreht {
+  border-radius: calc(var(--ch) * .07);
+  background:
+    repeating-linear-gradient(45deg, #7a2d16 0 .8cqmin, #5a1a12 .8cqmin 1.6cqmin);
+  box-shadow: inset 0 0 0 .5cqmin #ffcd49, 0 .5cqmin 0 #0008;
+}
+
+.gamble-karte.zu {
+  animation: wackeln 1.2s ease-in-out infinite;
+}
+
+.gamble-karte.dreht {
+  animation: umdrehen .45s ease-in;
+}
+
+@keyframes wackeln {
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+@keyframes umdrehen {
+  to { transform: rotateY(90deg); }
+}
+
+.gamble-text {
+  flex: 1;
+  display: grid;
+  gap: 1cqmin;
+  font-family: var(--pixel);
+}
+
+.gamble-text b {
+  font-size: 3.2cqmin;
+  color: #ffe774;
+}
+
+.gamble-text small {
+  font-size: 2cqmin;
+  color: #cdb497;
+}
+
+.gamble-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4cqmin;
+}
+
+.gamble-btns .pix-btn {
+  min-width: 13cqmin;
+  height: 6.6cqmin;
+  font-size: 2.6cqmin;
+}
+
+.rot-btn .face {
+  --rim: #3a0d0d;
+  --high: #ff9d8a;
+  --side: #e3202c;
+  --bottom: #a3121c;
+  --inner: #5c0a0f;
+  --top: #d4202c;
+  --low: #a3121c;
+  --light: #ff6b6b;
+}
+
+.schwarz-btn .face {
+  --rim: #000;
+  --high: #6b6b78;
+  --side: #34343e;
+  --bottom: #1d1d24;
+  --inner: #0b0b10;
+  --top: #2a2a33;
+  --low: #1a1a20;
+  --light: #4a4a56;
+}
+
+/* Suchtberater */
+.berater {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: #000c;
+  border-radius: .6cqmin;
+}
+
+.berater-box {
+  display: grid;
+  justify-items: center;
+  gap: 1.6cqmin;
+  max-width: 70%;
+  padding: 2.4cqmin;
+  text-align: center;
+  font-family: var(--pixel);
+  background: #fff6dc;
+  color: var(--ink);
+  border: .5cqmin solid #2a1a1c;
+  border-radius: .6cqmin;
+  animation: pop .25s cubic-bezier(.2, .9, .3, 1.25);
+}
+
+.berater-box b {
+  font-size: 3cqmin;
+  color: #a3121c;
+}
+
+.berater-box p {
+  margin: 0;
+  font-size: 2.4cqmin;
+  line-height: 1.35;
+}
+
+/* Gewinntabelle */
+.paytable-box summary {
+  cursor: pointer;
+  font: 700 2.4cqmin/1 var(--pixel);
+  color: #cdb497;
+}
+
+#paytable {
+  --z: 5.4cqmin;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .6cqmin 2cqmin;
+  margin-top: 1cqmin;
+  max-height: 24cqh;
+  overflow: auto;
+  font: 400 2.1cqmin/1 var(--pixel);
+  color: #e8d2ad;
+}
+
+#paytable .hint {
+  grid-column: 1 / -1;
+  font-size: 1.9cqmin;
+}
+
+.pt-zeile {
+  display: flex;
+  align-items: center;
+  gap: 1.2cqmin;
+}
+
+.pt-zeile .sym {
+  width: var(--z);
+  flex-shrink: 0;
+  background: #f6ecd2;
+  border-radius: .3cqmin;
+}
+
+.pt-zeile b {
+  color: var(--gold);
+}
+
+/* Rubbellos */
+.los {
+  display: grid;
+  gap: 1.6cqmin;
+  justify-items: center;
+}
+
+.los-kopf {
+  font: 700 3.4cqmin/1 var(--pixel);
+  color: #ffe774;
+  text-shadow: 0 .4cqmin 0 #7a2d16;
+}
+
+.los-feld {
+  position: relative;
+  width: min(40cqmin, 100%);
+  aspect-ratio: 1;
+  padding: 1.6cqmin;
+  background: linear-gradient(135deg, #1c3f3c, #0e2826);
+  border: .6cqmin solid #ffcd49;
+  border-radius: 1cqmin;
+  box-shadow: 0 .8cqmin 0 #0008;
+}
+
+.los-grid {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 1cqmin;
+}
+
+.los-zelle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .6cqmin;
+  font: 700 3.8cqmin/1 var(--pixel);
+  color: var(--ink);
+  background: #fff6dc;
+  border-radius: .5cqmin;
+}
+
+.los-zelle .coin {
+  width: 3cqmin;
+  height: 3cqmin;
+}
+
+.los-zelle.treffer {
+  background: #ffe774;
+  box-shadow: 0 0 2cqmin #ffcd49;
+  animation: gewinn .45s steps(2, end) 6;
+}
+
+#los-canvas {
+  position: absolute;
+  inset: 1.6cqmin;
+  width: calc(100% - 3.2cqmin);
+  height: calc(100% - 3.2cqmin);
+  border-radius: .5cqmin;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.hint.gewinn {
+  color: #ffe774;
+  font-weight: 700;
+}
+
+/* ---------- Hochformat ---------- */
+@media (max-aspect-ratio: 11/10) {
+  .duell-ziele { grid-template-columns: 1fr; }
+  .erfolge-liste { grid-template-columns: 1fr; }
+  .walzen { --z: 13cqw; }
+  .slot-ctrl { flex-direction: column; }
+  .gamble { flex-direction: column; }
+  .erfolg-pop { width: 90cqw; right: 5cqw; }
+  #paytable { grid-template-columns: 1fr; }
+}
